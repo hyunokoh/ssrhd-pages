@@ -1,4 +1,4 @@
-import {escape as e,icon,link,scholar} from './ui.mjs'
+import {escape as e,icon} from './ui.mjs'
 import {filename,slug} from './publications.mjs'
 
 const base='https://hyunokoh.github.io/ssrhd-pages/'
@@ -7,18 +7,17 @@ const documentId=(issue,a)=>'article-'+slug(issue,a)
 const formatSize=n=>n<1000000?Math.ceil(n/1000)+' KB':(n/1000000).toFixed(1)+' MB'
 const volumeIssue=s=>s.id.split('-')
 const download=(path,title,css,text)=>`<a class="${css}" href="${path}" download aria-label="${e(title)} PDF 다운로드">${icon('down')}${text}</a>`
-const external=id=>/^\d{8,20}$/.test(id||'')?scholar+id:''
 export function toc(issue){
   if(issue.toc)return `<a class="inline" href="${locationOf(issue)}" target="_blank" rel="noopener noreferrer">목차 PDF ${icon('out')}<span class="sr"> (새 창)</span></a>`
-  return external(issue.contents)?link('목차 원문',external(issue.contents)):''
+  return ''
 }
 export function rowFor(issue,a,entry,add){
   const label=e(a.title),byline=`<small>${e(a.author)} <span>·</span> ${e(a.pages)}쪽</small>`
   const id=documentId(issue,a),page=id+'.html'
-  const target=a.pdf?page:external(a.id)
+  const target=a.pdf?page:''
   if(target)entry(issue.label,a.title,target,a.author+' '+a.pages+' '+issue.date+' '+(a.pdf?'원문 PDF 다운로드':''))
   if(!a.pdf){
-    return `<article class="paper"><div>${target?link(a.title,target):label}${byline}</div><small>원문 준비 중</small></article>`
+    return `<article class="paper"><div>${label}${byline}</div><small>원문 준비 중</small></article>`
   }
   const path=locationOf(issue,a)
   const size=formatSize(a.pdf.bytes)
@@ -63,7 +62,6 @@ export function rowFor(issue,a,entry,add){
       <div id="sheets" data-pdf="${path}"></div>
     </section>
     <div class="wrap read-end"><a href="${back}">${icon('arrow')} 권호 목록으로</a>
-      ${external(a.id)?link('교보스콜라 서지 정보',external(a.id)):''}
       <a href="#top">맨 위로 ${icon('up')}</a></div>
   </article>`
   add(id,a.title,html,citation,'journal',head)

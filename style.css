@@ -42,15 +42,15 @@ a:hover,button:hover{color:var(--blue)}
 .square .icon{width:24px;height:24px}
 .mobile{display:none}
 header{background:white;position:relative;z-index:2;border-bottom:1px solid #17274d1a}
-.mast,.brand,.actions,nav{display:flex;align-items:center}
+.mast,.brand,.actions,.mast nav{display:flex;align-items:center}
 .mast{height:92px;justify-content:space-between;gap:24px}
 .brand{gap:11px;font-size:21px;line-height:1.3;font-weight:760;letter-spacing:-.047em;white-space:nowrap}
 .brand img{width:49px;height:auto}
 .brand small{font-family:Georgia,serif;display:block;font-size:11.8px;font-weight:500;letter-spacing:.002em;margin-top:2px}
-nav{gap:clamp(24px,3.2vw,54px);font-weight:610;font-size:17px}
-nav a{position:relative;line-height:44px;white-space:nowrap}
-nav [aria-current]{color:var(--blue)}
-nav [aria-current]:after{content:"";position:absolute;height:2px;background:var(--blue);bottom:-3px;left:0;right:0}
+.mast nav{gap:clamp(24px,3.2vw,54px);font-weight:610;font-size:17px}
+.mast nav a{position:relative;line-height:44px;white-space:nowrap}
+.mast nav [aria-current]{color:var(--blue)}
+.mast nav [aria-current]:after{content:"";position:absolute;height:2px;background:var(--blue);bottom:-3px;left:0;right:0}
 .actions{gap:18px}
 .submit-link{font-size:16px;min-height:45px;padding-inline:19px;gap:10px}
 /* Frontispiece */
@@ -233,14 +233,14 @@ dialog .section-heading h2{font-size:25px}
   .brand{font-size:19px;gap:9px}
   .brand small{font-size:10.4px}
   .brand img{width:42px}
-  nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:12px 5% 26px;box-shadow:0 24px 28px #08132817;background:white;border-top:1px solid var(--rule);overflow-y:auto;max-height:calc(100dvh - 78px)}
-  .no-js nav,.visible{display:block}
+  .mast nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:12px 5% 26px;box-shadow:0 24px 28px #08132817;background:white;border-top:1px solid var(--rule);overflow-y:auto;max-height:calc(100dvh - 78px)}
+  .no-js .mast nav,.visible{display:block}
   .no-js .mast{height:auto;flex-wrap:wrap;padding:20px 0}
-  .no-js nav{position:static;box-shadow:none;padding:8px 0;width:100%;order:3}
+  .no-js .mast nav{position:static;box-shadow:none;padding:8px 0;width:100%;order:3}
   .no-js .actions{display:none}
-  nav a,nav a.mobile{display:block;padding:4px 0}
-  nav a+a{border-top:1px solid var(--rule)}
-  nav [aria-current]:after{display:none}
+  .mast nav a,.mast nav a.mobile{display:block;padding:4px 0}
+  .mast nav a+a{border-top:1px solid var(--rule)}
+  .mast nav [aria-current]:after{display:none}
   .mobile{display:inline-flex}
   .actions{gap:10px}
   #open-nav[aria-expanded=true] .icon:first-child,#open-nav[aria-expanded=false] .icon:last-child{display:none}
@@ -409,3 +409,52 @@ dialog .section-heading h2{font-size:25px}
 .journal-access{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .journal-access .button{gap:10px;padding:0 16px;font-size:16px}
 @media(max-width:600px){.journal-access{gap:8px}.journal-access .button{font-size:14px;gap:5px;padding:0 10px}.journal-access .icon{width:16px}}
+
+/* Society records */
+.document-grid,.greeting{display:grid;grid-template-columns:minmax(235px,25%) 1fr;gap:7%}
+.document-grid nav{position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow:auto;padding:20px;background:var(--pale);border-radius:8px}
+.document-grid nav h2{font-size:18px;margin:0 0 10px}
+.document-grid nav a{display:block;padding:7px 0;font-size:16px;color:var(--text);line-height:1.52}
+.document-grid nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.legal-copy,.greeting>div{max-width:810px;line-height:1.92;font-size:18px}
+.legal-copy section{scroll-margin-top:16px;margin-bottom:30px}
+.legal-copy section:target>:first-child{color:var(--blue)}
+.legal-copy h2{border-top:1px solid var(--rule);font-size:24px;padding-top:26px}
+.legal-copy h3{font-size:21px}
+.legal-copy p{margin:10px 0;color:var(--text)}
+.legal-copy .document-title{font-family:var(--serif);font-size:26px;color:var(--ink);margin:0 0 24px;line-height:1.6}
+.legal-copy .links{border-top:1px solid var(--rule);padding-top:18px}
+.reading-note{font-size:16px;margin-bottom:22px;background:#f5f7fb;padding:10px 18px}
+.greeting img{width:100%;height:auto;border-radius:5px}
+.greeting p{margin:0 0 24px}
+.greeting p:first-child{font-size:22px;font-weight:650;line-height:1.65}
+.signature{text-align:right;font-size:16px;font-weight:570}
+.gallery-head,.photo-tools,.photo-tools button{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gallery-head{margin-bottom:24px;flex-wrap:wrap}
+.gallery-head h2 small{font-size:17px;color:var(--muted);margin-left:8px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:36px}
+.photo-link{display:block;position:relative;overflow:hidden;border-radius:6px;aspect-ratio:4/3;background:var(--pale)}
+.photo-link img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.photo-link span{position:absolute;bottom:9px;left:9px;padding:2px 9px;color:white;background:#101e38c9;border-radius:4px;font-size:13px;font-variant-numeric:tabular-nums}
+#gallery{margin:auto;padding:0;background:var(--ink);color:white;width:min(94vw,1140px);border:none;max-height:97dvh;border-radius:6px}
+#gallery::backdrop{background:#091734db}
+#gallery .photo-tools{padding:5px 16px}
+#gallery button{min-height:44px;color:white;font-size:15px;margin:0;padding:0 8px}
+#photo-close{margin-left:auto!important}
+#gallery button .icon{width:18px;height:18px}
+#photo-prev .icon{transform:rotate(180deg)}
+#photo-large{width:100%;display:block;height:min(74dvh,840px);object-fit:contain;background:#080f1c}
+@media(max-width:820px){
+ .document-grid,.greeting{display:block}
+ .document-grid nav{position:static;margin:0 0 28px;padding:14px 17px;max-height:230px;scrollbar-width:thin}
+ .document-grid nav a{font-size:15px}
+ .legal-copy,.greeting>div{font-size:16px}
+ .legal-copy .document-title{font-size:22px}
+ .legal-copy h2{font-size:21px}
+ .legal-copy h3,.greeting p:first-child{font-size:19px}
+ .greeting img{max-width:380px;margin:0 auto 24px;display:block}
+ .photo-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .gallery-head h2{font-size:23px}
+ .photo-link span{font-size:11px;padding:1px 6px;bottom:6px;left:6px}
+}
+@media print{.document-grid{display:block}.document-grid aside,.legal-copy .links{display:none}.legal-copy section{break-inside:avoid}.legal-copy{font-size:11pt;line-height:1.65;max-width:none}}

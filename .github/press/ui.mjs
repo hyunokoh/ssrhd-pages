@@ -7,9 +7,6 @@ export const english = 'Society for Science Revolution and Human Dignity'
 export const contact = '<a href="mailto:srhdarticle@gmail.com">srhdarticle@gmail.com</a>'
 export const phone = '<a href="tel:+82222202773">02-2220-2773</a>'
 export const address = '서울특별시 성동구 왕십리로 222 한양대학교 제2법학관 508호'
-export const medone = 'https://kyobo158.medone.co.kr/html/'
-export const scholar = 'https://scholar.kyobobook.co.kr/article/detail/'
-export const original = 'https://www.ssrhd.or.kr/subList/'
 export const nav = [
   ['about','학회 소개'],['journal','학술지'],['conferences','학술대회'],
   ['news','학회 소식'],['members','회원 안내']

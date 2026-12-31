@@ -114,3 +114,30 @@ function progress(){
 }
 checks.forEach(input=>input.addEventListener('change',progress))
 window.addEventListener('pageshow',()=>{progress();filterContent()})
+
+// Every thumbnail also links directly to a locally hosted full-size photo.
+const gallery=$('#gallery')
+if(gallery){
+  const photos=all('.photo-link')
+  let current=0
+  function openPhoto(n){
+    current=(n+photos.length)%photos.length
+    const a=photos[current]
+    $('#photo-large').src=a.href
+    $('#photo-large').alt=a.querySelector('img').alt
+    $('#photo-count').textContent=(current+1)+' / '+photos.length
+    if(!gallery.open)gallery.showModal()
+  }
+  photos.forEach((a,i)=>a.addEventListener('click',ev=>{
+    if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||!gallery.showModal)return
+    ev.preventDefault()
+    openPhoto(i)
+  }))
+  $('#photo-close').onclick=()=>gallery.close()
+  $('#photo-prev').onclick=()=>openPhoto(current-1)
+  $('#photo-next').onclick=()=>openPhoto(current+1)
+  gallery.addEventListener('keydown',ev=>{
+    if(ev.key==='ArrowLeft')openPhoto(current-1)
+    if(ev.key==='ArrowRight')openPhoto(current+1)
+  })
+}
