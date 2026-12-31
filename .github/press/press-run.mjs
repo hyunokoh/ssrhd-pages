@@ -24,7 +24,7 @@ async function requestBuild(){
   }})
   if(!r.ok&&r.status!==409)throw Error('build '+r.status)
 }
-async function deploy(approved){
+async function deploy(approved,verifyFile){
   const sizes=git('ls-files','-z').split('\0').filter(Boolean).reduce((sum,name)=>sum+statSync(name).size,0)
   if(sizes>950000000)throw Error('size')
   for(const {job} of approved)await api('check',job)
@@ -42,7 +42,7 @@ async function deploy(approved){
     try{
       const r=await fetch(site+'issues.json?rev='+revision+'&check='+i,{signal:AbortSignal.timeout(8000)})
       if(!r.ok||!Buffer.from(await r.arrayBuffer()).equals(readFileSync('issues.json')))continue
-      for(const {job,file} of approved){
+      for(const {job,file} of verifyFile?[verifyFile]:approved){
         const pdf=await fetch(site+file+'?rev='+revision,{signal:AbortSignal.timeout(20000)})
         if(!pdf.ok||digest(Buffer.from(await pdf.arrayBuffer()))!==job.sha)throw Error('digest')
       }
@@ -55,6 +55,7 @@ async function run(){
   if(!secret||!github||process.env.GITHUB_REF!=='refs/heads/main'||process.env.GITHUB_REPOSITORY!=='hyunokoh/ssrhd-pages')throw Error('config')
   if(process.env.VERIFY_PAGES==='true'){
     // Round-trip an already public file. No invented release or account, no new file.
+    if(typeof (await api('pending')).pending!=='boolean')throw Error('config')
     const issue=loadIssues('.')[0]
     const a=issue.articles.find(a=>a.pdf)
     const meta={kind:a?'article':'contents',issue:issue.id,date:issue.date,title:a?.title,author:a?.author,pages:a?.pages}
@@ -63,6 +64,10 @@ async function run(){
     if(result.changed||git('status','--porcelain'))throw Error('staging')
     git('push','--dry-run','origin','HEAD:main')
     console.log('Verified public PDF and catalogue round trip')
+    // Never claim a queued article during an operational check.
+    const revision=await deploy([],{job:{sha:pdf.sha256},file:'papers/'+filename(issue,a)})
+    console.log('Verified Pages deployment and public PDF',revision)
+    return
   }
   const approved=[]
   try{
@@ -85,7 +90,7 @@ async function run(){
         if(reason==='deploy'||git('diff','--name-only')||git('ls-files','--others','--exclude-standard'))throw Error('staging')
       }
     }
-    if(approved.length||process.env.VERIFY_PAGES==='true'){
+    if(approved.length){
       const revision=await deploy(approved)
       for(const {job} of approved)await api('done',job,{revision})
       console.log('Verified Pages deployment',revision)
