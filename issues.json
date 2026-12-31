@@ -1,0 +1,116 @@
+[
+  {
+    "id": "1-2",
+    "label": "제1권 제2호",
+    "date": "2026.05",
+    "contents": "4010072073640",
+    "articles": [
+      {
+        "id": "4010072073657",
+        "title": "과학기술의 도전과 인간존엄의 과제: 휴먼과 포스트휴먼의 공존과 인간존엄",
+        "author": "김선택",
+        "pages": "7–22",
+        "pdf": {
+          "status": "published",
+          "bytes": 690697,
+          "sha256": "d7da309c07f8c486688a56754e8c741b10c2a841e8604109613ea21e3d20aea0"
+        }
+      },
+      {
+        "id": "4010072073664",
+        "title": "AI시대 표현의 자유 위기와 자율규제의 헌법적 보완",
+        "author": "이희옥",
+        "pages": "23–44",
+        "pdf": {
+          "status": "published",
+          "bytes": 1077880,
+          "sha256": "cd926c9c46b086a9aa125c7ad396a2413fc17a8f6deb903f23af8131c8ac5b29"
+        }
+      },
+      {
+        "id": "4010072073671",
+        "title": "정당법 제44조 제1항과 헌법 제8조 제4항에 관한 고찰",
+        "author": "박성호",
+        "pages": "45–73",
+        "pdf": {
+          "status": "published",
+          "bytes": 1123937,
+          "sha256": "73d9ef53ed2cae9ef54edfd1a16f4bb8fc72a542eefc2f2232753e2a748ad30a"
+        }
+      },
+      {
+        "id": "4010072073965",
+        "title": "『과학혁명과 인간존엄』 지상중계",
+        "author": "편집부",
+        "pages": "75–141",
+        "pdf": {
+          "status": "published",
+          "bytes": 5989073,
+          "sha256": "1c835890ae9fa3723fb41bc9032fcc7adfdeb80b94996455cf352cb5d6cca006"
+        }
+      }
+    ],
+    "toc": {
+      "status": "published",
+      "bytes": 89734,
+      "sha256": "8126d19cbfea644109a1b68ad1e7d011dfd3befc689a156f0ebd6c4ed2eacfec"
+    }
+  },
+  {
+    "id": "1-1",
+    "label": "제1권 제1호",
+    "date": "2025.11",
+    "contents": "4010071759543",
+    "articles": [
+      {
+        "id": "4010071759550",
+        "title": "과학혁명과 인간존엄",
+        "author": "방승주",
+        "pages": "7–32",
+        "pdf": {
+          "status": "published",
+          "bytes": 1261016,
+          "sha256": "4a20d3f69834e17e9aa14a962198cd658d4ffac57450be5a5863520025a9ae6b"
+        }
+      },
+      {
+        "id": "4010071759567",
+        "title": "의료용 인공지능(AI)의 셧다운 거부 사례에 대한 의료윤리적 분석",
+        "author": "최호영, 송기민",
+        "pages": "33–57",
+        "pdf": {
+          "status": "published",
+          "bytes": 1112747,
+          "sha256": "46b006a0ffef5388885b137d2b1279cd71c1a382379edc0b51372d13265442c8"
+        }
+      },
+      {
+        "id": "4010071759574",
+        "title": "대한민국 기후소송 헌법불합치결정의 성과와 숙제",
+        "author": "이병주",
+        "pages": "59–85",
+        "pdf": {
+          "status": "published",
+          "bytes": 1293413,
+          "sha256": "ddead3ea6aa8a7b2e4657317d407544a89219fbc868c62d84b2c539f73e4a988"
+        }
+      },
+      {
+        "id": "4010071759581",
+        "title": "『과학혁명과 인간존엄』 지상중계",
+        "author": "편집부",
+        "pages": "87–147",
+        "pdf": {
+          "status": "published",
+          "bytes": 1524499,
+          "sha256": "fbe0a90d406ba34a5f712bc8d181a12f39468a0a126cdb99816599a056cf067b"
+        }
+      }
+    ],
+    "toc": {
+      "status": "published",
+      "bytes": 63270,
+      "sha256": "0d87016f1707b848ed90735480392b14d5c176424843f896cb251b3a94685216"
+    }
+  }
+]

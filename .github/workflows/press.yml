@@ -1,0 +1,48 @@
+name: SSRHD journal publication
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      verify:
+        type: boolean
+        description: Verify a Pages rebuild even if there are no pending releases
+        required: false
+        default: false
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: ssrhd-press
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'hyunokoh/ssrhd-pages' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check publication queue
+        id: queue
+        env:
+          PRESS_SECRET: ${{ secrets.PRESS_SECRET }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            reply=$(curl --max-time 25 -fsS -H "Authorization: Bearer $PRESS_SECRET" -H 'Content-Type: application/json' -d '{"op":"pending"}' https://ssrhd-journal.ssrhd-journal.workers.dev/api/press)
+            if [ "$(jq -r .pending <<< "$reply")" != true ]; then exit 0; fi
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+      - if: steps.queue.outputs.run == 'true'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+      - if: steps.queue.outputs.run == 'true'
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r .github/press/requirements.txt
+          echo '.venv/' >> .git/info/exclude
+      - if: steps.queue.outputs.run == 'true'
+        run: node .github/press/press-run.mjs
+        env:
+          PRESS_SECRET: ${{ secrets.PRESS_SECRET }}
+          GH_TOKEN: ${{ github.token }}
+          VERIFY_PAGES: ${{ inputs.verify }}
