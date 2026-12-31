@@ -389,3 +389,19 @@ dialog .section-heading h2{font-size:25px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{header,footer,.hero-actions,.jump,.filters,.search-field,dialog,.check-bar{display:none!important}body{font-size:12pt}.wrap{width:100%}.row{display:block}.row,.subhead .wrap{padding-block:16px}.row h2{margin-bottom:14px}}
+/* Published issue catalogue */
+.generated-cover{aspect-ratio:500/685;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:#102c72;color:white;padding:8%;gap:14px;font-size:clamp(14px,1.5vw,23px);line-height:1.3}
+.generated-cover span:last-child{font-size:.64em}
+.paper-title{display:inline-block;line-height:1.58}
+.paper-title:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.paper-controls{display:flex;align-items:center;gap:9px;flex:none}
+.paper-controls a{display:flex;justify-content:center;align-items:center;min-height:42px;border-radius:5px;padding:7px 12px;gap:7px;font-size:15px;white-space:nowrap;font-weight:630;letter-spacing:-.015em}
+.paper-controls .view{color:var(--blue);background:#edf2ff;border:1px solid #edf2ff}
+.paper-controls .save{border:1px solid #bbc7d9}
+.paper-controls a:hover{border-color:var(--blue);color:var(--blue);background:white}
+@media(max-width:920px){
+ .paper{display:block}
+ .paper-controls{margin-top:13px}
+ .paper-controls a{padding-inline:16px}
+}
+@media print{.paper-controls{display:none}}
