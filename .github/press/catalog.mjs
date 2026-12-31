@@ -29,8 +29,8 @@ add('journal','학술지',page('학술지','Journal','『과학혁명과 인간�
     <div><h2>${e(issue.label)} <small>${e(issue.date)}</small></h2>
     ${issue.articles.map(a=>rowFor(issue,a,entry,add)).join('')}</div></section>`).join('')}
   <p class="issn">ISSN 3092-1767 (Print) &nbsp; · &nbsp; 3140-2844 (Online)</p>
-  ${links([['논문 작성 요강','submit.html#guidelines'],['편집·간행규정','rules.html'],['편집자 로그인 · 발행 관리','https://ssrhd-journal.ssrhd-journal.workers.dev/#publish']])}
-  `,link('논문 투고','submit.html','button')))
+  ${links([['논문 작성 요강','submit.html#guidelines'],['편집·간행규정','rules.html'],['기존 학회 논문조회','https://www.ssrhd.or.kr/subList/32000090023?journalCd=29253']])}
+  `,'<div class="journal-access">'+link('편집자 로그인 · 발행 관리','https://ssrhd-journal.ssrhd-journal.workers.dev/#publish','button outline')+link('논문 투고','submit.html','button')+'</div>'))
 }
 
 export function refreshCatalog(dir,issues){

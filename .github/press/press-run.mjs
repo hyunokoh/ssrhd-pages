@@ -2,8 +2,8 @@
 import {execFileSync} from 'node:child_process'
 import {readFileSync,statSync} from 'node:fs'
 import {setTimeout as wait} from 'node:timers/promises'
-import {publishItem} from './press-archive.mjs'
-import {digest} from './publications.mjs'
+import {publishItem,loadIssues} from './press-archive.mjs'
+import {digest,slug,filename} from './publications.mjs'
 const secret=process.env.PRESS_SECRET
 const github=process.env.GH_TOKEN
 delete process.env.PRESS_SECRET
@@ -53,6 +53,17 @@ async function deploy(approved){
 }
 async function run(){
   if(!secret||!github||process.env.GITHUB_REF!=='refs/heads/main'||process.env.GITHUB_REPOSITORY!=='hyunokoh/ssrhd-pages')throw Error('config')
+  if(process.env.VERIFY_PAGES==='true'){
+    // Round-trip an already public file. No invented release or account, no new file.
+    const issue=loadIssues('.')[0]
+    const a=issue.articles.find(a=>a.pdf)
+    const meta={kind:a?'article':'contents',issue:issue.id,date:issue.date,title:a?.title,author:a?.author,pages:a?.pages}
+    const pdf=a?.pdf||issue.toc
+    const result=publishItem(process.cwd(),{meta,sha:pdf.sha256,bytes:pdf.bytes,slug:slug(issue,a)},readFileSync('papers/'+filename(issue,a)))
+    if(result.changed||git('status','--porcelain'))throw Error('staging')
+    git('push','--dry-run','origin','HEAD:main')
+    console.log('Verified public PDF and catalogue round trip')
+  }
   const approved=[]
   try{
     for(let n=0;n<20;n++){

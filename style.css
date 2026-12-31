@@ -405,3 +405,7 @@ dialog .section-heading h2{font-size:25px}
  .paper-controls a{padding-inline:16px}
 }
 @media print{.paper-controls{display:none}}
+
+.journal-access{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.journal-access .button{gap:10px;padding:0 16px;font-size:16px}
+@media(max-width:600px){.journal-access{gap:8px}.journal-access .button{font-size:14px;gap:5px;padding:0 10px}.journal-access .icon{width:16px}}
